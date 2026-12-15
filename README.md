@@ -13,7 +13,7 @@
 ### Contribution graph
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Rson9&theme=github-compact&hide_border=true&area=true&custom_title=Rson9%27s%20contribution%20graph" alt="Rson9's contribution graph" width="100%" />
+  <img src="https://raw.githubusercontent.com/Rson9/Rson9/output/github-contribution-grid-snake.svg" alt="Rson9's contribution snake" width="100%" />
 </p>
 
 <!-- SELECTED:START -->
