@@ -23,7 +23,7 @@ Open-source projects I've contributed to, ranked by stars.
 
 | Project | Stars | Contribution |
 | :--- | ---: | :--- |
-| [t8y2/dbx](https://github.com/t8y2/dbx) | 33,313 | 1 merged PR |
+| [t8y2/dbx](https://github.com/t8y2/dbx) | 33,314 | 1 merged PR |
 | [YMFE/ydoc](https://github.com/YMFE/ydoc) | 670 | 1 merged PR |
 | [zifeiyu-sec/zifeiyuSec-Toolkit](https://github.com/zifeiyu-sec/zifeiyuSec-Toolkit) | 5 | 1 merged PR |
 | [CORCTON/EchoMe](https://github.com/CORCTON/EchoMe) | 3 | 30 merged PRs |
