@@ -27,7 +27,8 @@ class UpdateTests(unittest.TestCase):
     def test_filters_and_replaces_single_section(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "README.md"
-            path.write_text("intro\n\n" + update_profile.START + "\nold\n" + update_profile.END + "\n", encoding="utf-8")
+            intro = "intro\n\n### Selected Projects\n\n- [featured](https://example/project) — Project description.\n\n"
+            path.write_text(intro + update_profile.START + "\nold\n" + update_profile.END + "\n", encoding="utf-8")
             with patch.object(update_profile, "collect", return_value=(
                 [{"repo": "owned", "sha": "1234567", "message": "feat: hello", "date": "", "url": "https://example/commit"}],
                 [{"repo": "owned", "name": "v1.0", "date": "", "url": "https://example/release"}],
@@ -37,7 +38,8 @@ class UpdateTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertEqual(text.count(update_profile.START), 1)
             self.assertEqual(text.count(update_profile.END), 1)
-            self.assertTrue(text.startswith("intro\n\n"))
+            self.assertTrue(text.startswith(intro))
+            self.assertIn('### Recent Activity', text)
             self.assertIn("owned", text)
             self.assertNotIn("ignore", text)
             self.assertNotIn("[fork]", text)

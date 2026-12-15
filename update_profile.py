@@ -142,13 +142,13 @@ def render(commits, releases, prs, updated: dt.datetime) -> str:
         if name not in entries:
             count = pr_counts[name]
             entries[name] = (pr['date'], link(name, f'https://github.com/{name}'), f"{count} merged {'PR' if count == 1 else 'PRs'}", '—')
-    lines = ["### Recent activity", "", "Project activity & contributions over the last 60 days.", ""]
+    lines = ["### Recent Activity", "", "Project activity & contributions over the last 60 days.", ""]
     if entries:
         lines.extend(["| Project | Activity | Latest release |", "| :--- | :--- | :--- |"])
         lines.extend(f"| {project} | {activity} | {release} |" for _, project, activity, release in sorted(entries.values(), reverse=True)[:10])
     else:
         lines.append("_No public activity in this period._")
-    lines.extend(["", f"<sub>Updated {updated.strftime('%b %d, %Y')} · Refreshes daily · [How this works](ACTIVITY.md)</sub>"])
+    lines.extend(["", f"<sub>Updated {updated.strftime('%b %d, %Y')} · Refreshes daily</sub>"])
     return "\n".join(lines)
 
 
