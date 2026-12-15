@@ -115,7 +115,7 @@ def collect(api: GitHub, owner: str, now: dt.datetime):
 
 
 def link(text: str, url: str) -> str:
-    text = html.escape(text).replace("[", "&#91;").replace("]", "&#93;").replace("\n", " ")
+    text = html.escape(text).replace("[", "&#91;").replace("]", "&#93;").replace("|", "&#124;").replace("\n", " ")
     url = url.replace("(", "%28").replace(")", "%29")
     return f"[{text}]({url})" if url else text
 
@@ -128,22 +128,25 @@ def render(commits, releases, prs, updated: dt.datetime) -> str:
         name = commit['repo']
         count = counts[name]
         label = f"{count}+" if count >= MAX_COMMITS else str(count)
-        entries[name] = (commit['date'], f"- {link(name, f'https://github.com/{owner}/{name}')} ({label} commits)") if name not in entries else entries[name]
+        if name not in entries:
+            entries[name] = (commit['date'], link(name, f'https://github.com/{owner}/{name}'), f"{label} {'commit' if count == 1 else 'commits'}", "—")
     for release in releases:
         name = release['repo']
-        date, line = entries.get(name, (release['date'], f"- {link(name, f'https://github.com/{owner}/{name}')}"))
-        entries[name] = (max(date, release['date']), line + f" · {link(release['name'], release['url'])}")
+        date, project, activity, _ = entries.get(name, (release['date'], link(name, f'https://github.com/{owner}/{name}'), 'Release published', '—'))
+        entries[name] = (max(date, release['date']), project, activity, link(release['name'], release['url']))
     pr_counts = Counter(p['repo'] for p in prs)
     for pr in prs:
         name = pr['repo']
         if name not in entries:
             count = pr_counts[name]
-            entries[name] = (pr['date'], f"- {link(name, f'https://github.com/{name}')} ({count} merged {'PR' if count == 1 else 'PRs'})")
-    lines = ["## Recent Activity (Last 60 Days)", ""]
-    lines.extend(line for _, line in sorted(entries.values(), reverse=True)[:10])
-    if not entries:
+            entries[name] = (pr['date'], link(name, f'https://github.com/{name}'), f"{count} merged {'PR' if count == 1 else 'PRs'}", '—')
+    lines = ["### Recent activity", "", "Public work over the last 60 days.", ""]
+    if entries:
+        lines.extend(["| Project | Activity | Latest release |", "| :--- | :--- | :--- |"])
+        lines.extend(f"| {project} | {activity} | {release} |" for _, project, activity, release in sorted(entries.values(), reverse=True)[:10])
+    else:
         lines.append("_No public activity in this period._")
-    lines.extend(["", "<sub>Public, non-fork personal repositories and merged PRs to external repositories. Up to 100 commits per repository and 100 matching PRs; latest stable releases only.</sub>", "", f"_Last updated: {updated.strftime('%Y-%m-%d %H:%M UTC')}_"])
+    lines.extend(["", f"<sub>Updated {updated.strftime('%b %d, %Y')} · Refreshes daily · [How this works](ACTIVITY.md)</sub>"])
     return "\n".join(lines)
 
 
