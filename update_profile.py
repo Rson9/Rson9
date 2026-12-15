@@ -16,6 +16,8 @@ from pathlib import Path
 START = "<!-- ACTIVITY:START -->"
 END = "<!-- ACTIVITY:END -->"
 UPDATED_PREFIX = "<!-- UPDATED:"
+SELECTED_START = "<!-- SELECTED:START -->"
+SELECTED_END = "<!-- SELECTED:END -->"
 README = Path(__file__).with_name("README.md")
 DAYS = 60
 MAX_COMMITS = 100
@@ -67,6 +69,26 @@ def iso_date(value: str) -> dt.datetime:
 
 def owner_from_environment() -> str:
     return os.environ.get("GITHUB_REPOSITORY", "Rson9/profile").split("/", 1)[0] or "Rson9"
+
+
+def collect_selected(api: GitHub, owner: str, limit: int = 4):
+    query = f"author:{owner} is:pr is:merged is:public -user:{owner}"
+    response = api.get("/search/issues", {"q": query, "page": 1, "per_page": MAX_PRS, "sort": "updated", "order": "desc"})
+    if not isinstance(response, dict) or not isinstance(response.get("items"), list):
+        raise GitHubError("Unexpected GitHub search response")
+    counts = Counter()
+    for item in response["items"][:MAX_PRS]:
+        repo = item.get("repository_url", "").removeprefix("https://api.github.com/repos/")
+        if repo:
+            counts[repo] += 1
+    projects = []
+    for full_name, count in counts.items():
+        details = api.get(f"/repos/{full_name}")
+        if not isinstance(details, dict) or details.get("private") or details.get("fork"):
+            continue
+        projects.append({"name": full_name, "stars": details.get("stargazers_count", 0), "prs": count,
+                         "description": details.get("description") or ""})
+    return sorted(projects, key=lambda p: (p["stars"], p["prs"]), reverse=True)[:limit]
 
 
 def collect(api: GitHub, owner: str, now: dt.datetime):
@@ -122,6 +144,19 @@ def link(text: str, url: str) -> str:
     return f"[{text}]({url})" if url else text
 
 
+def render_selected(projects) -> str:
+    lines = ["### Selected Projects", "", "Open-source projects I've contributed to, ranked by stars.", ""]
+    if not projects:
+        lines.append("_No selected projects yet._")
+        return "\n".join(lines)
+    lines.extend(["| Project | Stars | Contribution |", "| :--- | ---: | :--- |"])
+    for project in projects:
+        stars = f"{project['stars']:,}"
+        label = "merged PR" if project["prs"] == 1 else "merged PRs"
+        lines.append(f"| {link(project['name'], 'https://github.com/' + project['name'])} | {stars} | {project['prs']} {label} |")
+    return "\n".join(lines)
+
+
 def render(commits, releases, prs, updated: dt.datetime) -> str:
     owner = owner_from_environment()
     entries = {}
@@ -157,20 +192,30 @@ def update_readme(path: Path = README, api: GitHub | None = None, owner: str | N
     api = api or GitHub(os.environ.get("GITHUB_TOKEN"))
     owner = owner or owner_from_environment()
     now = dt.datetime.now(dt.timezone.utc)
+    selected = collect_selected(api, owner)
     commits, releases, prs = collect(api, owner, now)  # collect before touching README
+    selected_section = f"{SELECTED_START}\n{render_selected(selected)}\n{SELECTED_END}"
     section = f"{START}\n{render(commits, releases, prs, now)}\n{UPDATED_PREFIX} {now.date().isoformat()} -->\n{END}"
     count_start = original.count(START)
     count_end = original.count(END)
-    if count_start > 1 or count_end > 1:
+    selected_start = original.count(SELECTED_START)
+    selected_end = original.count(SELECTED_END)
+    if count_start > 1 or count_end > 1 or selected_start > 1 or selected_end > 1:
         raise ValueError("README contains duplicate activity markers")
-    if count_start != count_end:
-        raise ValueError("README activity markers are unbalanced")
+    if count_start != count_end or selected_start != selected_end:
+        raise ValueError("README markers are unbalanced")
+    if selected_start:
+        before, rest = original.split(SELECTED_START, 1)
+        _, after = rest.split(SELECTED_END, 1)
+        updated = before + selected_section + after
+    else:
+        updated = original + "\n\n" + selected_section + "\n"
     if count_start:
-        before, rest = original.split(START, 1)
+        before, rest = updated.split(START, 1)
         _, after = rest.split(END, 1)
         updated = before + section + after
     else:
-        updated = original + "\n\n" + section + "\n"
+        updated += "\n" + section + "\n"
     if updated != original:
         path.write_text(updated, encoding="utf-8")
     return updated != original

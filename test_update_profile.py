@@ -27,9 +27,9 @@ class UpdateTests(unittest.TestCase):
     def test_filters_and_replaces_single_section(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "README.md"
-            intro = "intro\n\n### Selected Projects\n\n- [featured](https://example/project) — Project description.\n\n"
+            intro = "intro\n\n<!-- SELECTED:START -->\nold selected\n<!-- SELECTED:END -->\n\n"
             path.write_text(intro + update_profile.START + "\nold\n" + update_profile.END + "\n", encoding="utf-8")
-            with patch.object(update_profile, "collect", return_value=(
+            with patch.object(update_profile, "collect_selected", return_value=[]), patch.object(update_profile, "collect", return_value=(
                 [{"repo": "owned", "sha": "1234567", "message": "feat: hello", "date": "", "url": "https://example/commit"}],
                 [{"repo": "owned", "name": "v1.0", "date": "", "url": "https://example/release"}],
                 [{"repo": "other/project", "title": "Fix it", "date": "", "url": "https://example/pr"}],
@@ -38,7 +38,7 @@ class UpdateTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertEqual(text.count(update_profile.START), 1)
             self.assertEqual(text.count(update_profile.END), 1)
-            self.assertTrue(text.startswith(intro))
+            self.assertTrue(text.startswith("intro\n\n<!-- SELECTED:START -->"))
             self.assertIn('### Recent Activity', text)
             self.assertIn("owned", text)
             self.assertNotIn("ignore", text)
@@ -78,8 +78,9 @@ class UpdateTests(unittest.TestCase):
             class Broken:
                 def all_pages(self, *args, **kwargs):
                     raise update_profile.GitHubError("nope")
-            with self.assertRaises(update_profile.GitHubError):
-                update_profile.update_readme(path, Broken(), "Rson9")
+            with patch.object(update_profile, "collect_selected", side_effect=update_profile.GitHubError("nope")):
+                with self.assertRaises(update_profile.GitHubError):
+                    update_profile.update_readme(path, Broken(), "Rson9")
             self.assertEqual(path.read_text(encoding="utf-8"), original)
 
 

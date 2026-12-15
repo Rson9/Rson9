@@ -1,21 +1,33 @@
+<div align="center">
+
 # Hi, I'm Rson9 👋
 
-**A passionate Go developer.**
-
-Currently learning **Tauri & Algorithms**. An excellent learner.
+**Go developer · Tool builder · Open-source contributor**
 
 [Email](mailto:17423zixi@gmail.com) · [Discord](https://discord.gg/zzx0739) · [GitHub](https://github.com/Rson9)
 
-### Languages & tools
+![Go](https://img.shields.io/badge/Go-007D9C?style=flat-square&logo=go&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E) ![Node.js](https://img.shields.io/badge/Node.js-417E38?style=flat-square&logo=nodedotjs&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F6F87?style=flat-square&logo=tailwindcss&logoColor=white)
 
-![Go](https://img.shields.io/badge/Go-007D9C?style=flat-square&logo=go&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E) ![Node.js](https://img.shields.io/badge/Node.js-417E38?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-333333?style=flat-square&logo=express&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F6F87?style=flat-square&logo=tailwindcss&logoColor=white)
+</div>
 
+### Contribution graph
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Rson9&theme=github-compact&hide_border=true&area=true&custom_title=Rson9%27s%20contribution%20graph" alt="Rson9's contribution graph" width="100%" />
+</p>
+
+<!-- SELECTED:START -->
 ### Selected Projects
 
-- **[cert-tool](https://github.com/Rson9/cert-tool)** — HTTPS certificate automation and Nginx reverse proxy management in Go.
-- **[kamaCache](https://github.com/Rson9/kamaCache)** — A distributed Go cache with Etcd discovery, gRPC and consistent hashing.
-- **[go-api-gateway](https://github.com/Rson9/go-api-gateway)** — A Go API gateway with dynamic routing, rate limiting and Prometheus metrics.
-- **[linx-mystery](https://github.com/Rson9/linx-mystery)** — A voice-based mystery game with a web demo and MCP/SSE integration.
+Open-source projects I've contributed to, ranked by stars.
+
+| Project | Stars | Contribution |
+| :--- | ---: | :--- |
+| [t8y2/dbx](https://github.com/t8y2/dbx) | 33,313 | 1 merged PR |
+| [YMFE/ydoc](https://github.com/YMFE/ydoc) | 670 | 1 merged PR |
+| [zifeiyu-sec/zifeiyuSec-Toolkit](https://github.com/zifeiyu-sec/zifeiyuSec-Toolkit) | 5 | 1 merged PR |
+| [CORCTON/EchoMe](https://github.com/CORCTON/EchoMe) | 3 | 30 merged PRs |
+<!-- SELECTED:END -->
 
 <!-- ACTIVITY:START -->
 ### Recent Activity
