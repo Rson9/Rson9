@@ -14,7 +14,7 @@ Currently learning **Tauri & Algorithms**. An excellent learner.
 <!-- ACTIVITY:START -->
 ### Recent activity
 
-Public work over the last 60 days.
+Project activity & contributions over the last 60 days.
 
 | Project | Activity | Latest release |
 | :--- | :--- | :--- |

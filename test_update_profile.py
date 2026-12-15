@@ -48,7 +48,10 @@ class UpdateTests(unittest.TestCase):
         api = FakeAPI()
         with patch.object(api, 'get', wraps=api.get) as get:
             commits, releases, prs = update_profile.collect(api, 'Rson9', dt.datetime(2026, 12, 15, tzinfo=dt.timezone.utc))
-        self.assertEqual(len(commits), 1)
+        self.assertEqual(len(commits), 2)  # Project activity includes other authors.
+        commit_query = next(call.args[1] for call in get.call_args_list if call.args[0].endswith('/commits'))
+        self.assertNotIn('author', commit_query)
+        self.assertTrue(all(c['repo'] == 'owned' for c in commits))
         self.assertEqual(len(releases), 1)
         self.assertEqual(len(prs), 1)
         query = next(call.args[1]['q'] for call in get.call_args_list if call.args[0] == '/search/issues')

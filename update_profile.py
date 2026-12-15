@@ -83,10 +83,7 @@ def collect(api: GitHub, owner: str, now: dt.datetime):
         full_name = repo["full_name"]
         if name.lower() == owner.lower() or repo.get("size") == 0:
             continue
-        for commit in api.all_pages(f"/repos/{full_name}/commits", {"author": owner, "since": since.isoformat()}, limit=MAX_COMMITS):
-            author = (commit.get("author") or {}).get("login", "")
-            if author.lower() != owner.lower():
-                continue
+        for commit in api.all_pages(f"/repos/{full_name}/commits", {"since": since.isoformat()}, limit=MAX_COMMITS):
             commits.append({"repo": name, "sha": commit.get("sha", "")[:7],
                             "message": (commit.get("commit", {}).get("message", "").splitlines() or [""])[0],
                             "date": commit.get("commit", {}).get("author", {}).get("date", ""),
@@ -140,7 +137,7 @@ def render(commits, releases, prs, updated: dt.datetime) -> str:
         if name not in entries:
             count = pr_counts[name]
             entries[name] = (pr['date'], link(name, f'https://github.com/{name}'), f"{count} merged {'PR' if count == 1 else 'PRs'}", '—')
-    lines = ["### Recent activity", "", "Public work over the last 60 days.", ""]
+    lines = ["### Recent activity", "", "Project activity & contributions over the last 60 days.", ""]
     if entries:
         lines.extend(["| Project | Activity | Latest release |", "| :--- | :--- | :--- |"])
         lines.extend(f"| {project} | {activity} | {release} |" for _, project, activity, release in sorted(entries.values(), reverse=True)[:10])

@@ -5,7 +5,7 @@ The recent activity section of the profile README refreshes daily using GitHub A
 ## Coverage
 
 - Rolling 60-day window of public activity.
-- Commits authored by Rson9 on the default branches of public, non-fork personal repositories; the profile repository is excluded.
+- All authors' commits on the default branches of public, non-fork repositories owned by Rson9; these counts describe project activity, not only Rson9's personal contributions. The profile repository is excluded.
 - The latest stable release for each personal repository, if published within the window.
 - Merged pull requests authored by Rson9 in repositories owned by other users or organizations.
 - Up to 10 projects, ordered by their most recent collected activity.
