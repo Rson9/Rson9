@@ -72,10 +72,9 @@ def owner_from_environment() -> str:
 def collect(api: GitHub, owner: str, now: dt.datetime):
     since = now - dt.timedelta(days=DAYS)
     repos = api.all_pages(f"/users/{urllib.parse.quote(owner)}/repos", {"type": "owner", "sort": "updated"})
-    # Do not trust search/API defaults: keep only public, non-fork repositories owned by the user.
+    # Include forks, but never expose private repositories.
     repos = [r for r in repos if r.get("owner", {}).get("login", "").lower() == owner.lower()
-             and r.get("visibility", "public") == "public" and not r.get("private", False)
-             and not r.get("fork", False)]
+             and r.get("visibility", "public") == "public" and not r.get("private", False)]
     commits = []
     releases = []
     for repo in repos:
@@ -83,13 +82,19 @@ def collect(api: GitHub, owner: str, now: dt.datetime):
         full_name = repo["full_name"]
         if name.lower() == owner.lower() or repo.get("size") == 0:
             continue
-        for commit in api.all_pages(f"/repos/{full_name}/commits", {"since": since.isoformat()}, limit=MAX_COMMITS):
+        query = {"since": since.isoformat()}
+        if repo.get("fork"):
+            query["author"] = owner
+        for commit in api.all_pages(f"/repos/{full_name}/commits", query, limit=MAX_COMMITS):
+            if repo.get("fork") and (commit.get("author") or {}).get("login", "").lower() != owner.lower():
+                continue
             commits.append({"repo": name, "sha": commit.get("sha", "")[:7],
                             "message": (commit.get("commit", {}).get("message", "").splitlines() or [""])[0],
                             "date": commit.get("commit", {}).get("author", {}).get("date", ""),
                             "url": commit.get("html_url", "")})
         release = api.get(f"/repos/{full_name}/releases/latest")
-        if release and release.get("published_at") and iso_date(release["published_at"]) >= since:
+        if (release and release.get("published_at") and iso_date(release["published_at"]) >= since
+                and (not repo.get("fork") or (release.get("author") or {}).get("login", "").lower() == owner.lower())):
             releases.append({"repo": name, "name": release.get("name") or release.get("tag_name", "release"),
                              "date": release["published_at"], "url": release.get("html_url", "")})
     commits.sort(key=lambda x: x["date"], reverse=True)
