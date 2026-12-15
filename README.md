@@ -13,7 +13,11 @@
 ### Contribution graph
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Rson9/Rson9/output/github-contribution-grid-snake.svg" alt="Rson9's contribution snake" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Rson9/Rson9/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Rson9/Rson9/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/Rson9/Rson9/output/github-contribution-grid-snake.svg" alt="Animated snake eating Rson9's GitHub contribution calendar" width="100%" />
+  </picture>
 </p>
 
 <!-- SELECTED:START -->
