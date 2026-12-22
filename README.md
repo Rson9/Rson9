@@ -27,7 +27,7 @@ Open-source projects I've contributed to, ranked by stars.
 
 | Project | Stars | Contribution |
 | :--- | ---: | :--- |
-| [t8y2/dbx](https://github.com/t8y2/dbx) | 34,091 | 1 merged PR |
+| [t8y2/dbx](https://github.com/t8y2/dbx) | 34,240 | 1 merged PR |
 | [YMFE/ydoc](https://github.com/YMFE/ydoc) | 670 | 1 merged PR |
 | [zifeiyu-sec/zifeiyuSec-Toolkit](https://github.com/zifeiyu-sec/zifeiyuSec-Toolkit) | 5 | 1 merged PR |
 | [CORCTON/EchoMe](https://github.com/CORCTON/EchoMe) | 3 | 30 merged PRs |
@@ -40,7 +40,8 @@ Project activity & contributions over the last 60 days.
 
 | Project | Activity | Latest release |
 | :--- | :--- | :--- |
-| [cert-tool](https://github.com/Rson9/cert-tool) | 23 commits | [v0.1.2](https://github.com/Rson9/cert-tool/releases/tag/v0.1.2) |
+| [MiniBot](https://github.com/Rson9/MiniBot) | 10 commits | — |
+| [cert-tool](https://github.com/Rson9/cert-tool) | 17 commits | [v0.1.2](https://github.com/Rson9/cert-tool/releases/tag/v0.1.2) |
 | [kamaCache](https://github.com/Rson9/kamaCache) | 1 commit | — |
 | [ross](https://github.com/Rson9/ross) | 1 commit | — |
 | [Demo](https://github.com/Rson9/Demo) | 1 commit | — |
@@ -50,6 +51,6 @@ Project activity & contributions over the last 60 days.
 | [go-api-gateway](https://github.com/Rson9/go-api-gateway) | 1 commit | — |
 | [linx-mystery](https://github.com/Rson9/linx-mystery) | 15 commits | — |
 
-<sub>Updated Dec 21, 2026 · Refreshes daily</sub>
-<!-- UPDATED: 2026-12-21 -->
+<sub>Updated Dec 22, 2026 · Refreshes daily</sub>
+<!-- UPDATED: 2026-12-22 -->
 <!-- ACTIVITY:END -->
