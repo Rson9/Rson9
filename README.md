@@ -27,10 +27,10 @@ Open-source projects I've contributed to, ranked by stars.
 
 | Project | Stars | Contribution |
 | :--- | ---: | :--- |
-| [t8y2/dbx](https://github.com/t8y2/dbx) | 35,424 | 1 merged PR |
+| [t8y2/dbx](https://github.com/t8y2/dbx) | 35,617 | 1 merged PR |
 | [YMFE/ydoc](https://github.com/YMFE/ydoc) | 670 | 1 merged PR |
+| [kassane/zig-esp-idf-sample](https://github.com/kassane/zig-esp-idf-sample) | 316 | 1 merged PR |
 | [zifeiyu-sec/zifeiyuSec-Toolkit](https://github.com/zifeiyu-sec/zifeiyuSec-Toolkit) | 5 | 1 merged PR |
-| [CORCTON/EchoMe](https://github.com/CORCTON/EchoMe) | 3 | 30 merged PRs |
 <!-- SELECTED:END -->
 
 <!-- ACTIVITY:START -->
@@ -40,7 +40,8 @@ Project activity & contributions over the last 60 days.
 
 | Project | Activity | Latest release |
 | :--- | :--- | :--- |
-| [moo-mc](https://github.com/Rson9/moo-mc) | 74 commits | — |
+| [moo-mc](https://github.com/Rson9/moo-mc) | 100+ commits | — |
+| [kassane/zig-esp-idf-sample](https://github.com/kassane/zig-esp-idf-sample) | 1 merged PR | — |
 | [SwiftDoc](https://github.com/Rson9/SwiftDoc) | 14 commits | [SwiftDoc v0.1.0](https://github.com/Rson9/SwiftDoc/releases/tag/v0.1.0) |
 | [MiniBot](https://github.com/Rson9/MiniBot) | 20 commits | — |
 | [kassane/zig-espressif-bootstrap](https://github.com/kassane/zig-espressif-bootstrap) | 1 merged PR | — |
@@ -49,8 +50,7 @@ Project activity & contributions over the last 60 days.
 | [ross](https://github.com/Rson9/ross) | 1 commit | — |
 | [Demo](https://github.com/Rson9/Demo) | 1 commit | — |
 | [code_project](https://github.com/Rson9/code_project) | 1 commit | — |
-| [Java_Work](https://github.com/Rson9/Java_Work) | 1 commit | — |
 
-<sub>Updated Dec 31, 2026 · Refreshes daily</sub>
-<!-- UPDATED: 2026-12-31 -->
+<sub>Updated Jan 01, 2027 · Refreshes daily</sub>
+<!-- UPDATED: 2027-01-01 -->
 <!-- ACTIVITY:END -->
